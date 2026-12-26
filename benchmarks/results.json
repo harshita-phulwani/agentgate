@@ -1,0 +1,77 @@
+{
+  "trials_per_bug": 100,
+  "runs_per_scenario": 10,
+  "flake_rate": 0.04,
+  "always_on": {
+    "skips_a_tool": {
+      "agentgate": 1.0,
+      "any_failure": 1.0
+    },
+    "calls_wrong_tool": {
+      "agentgate": 1.0,
+      "any_failure": 1.0
+    },
+    "loops": {
+      "agentgate": 1.0,
+      "any_failure": 1.0
+    },
+    "wrong_fact": {
+      "agentgate": 1.0,
+      "any_failure": 1.0
+    },
+    "crashes": {
+      "agentgate": 1.0,
+      "any_failure": 1.0
+    },
+    "token_bloat": {
+      "agentgate": 1.0,
+      "any_failure": 1.0
+    },
+    "wrong_order": {
+      "agentgate": 1.0,
+      "any_failure": 1.0
+    }
+  },
+  "intermittent_50pct": {
+    "skips_a_tool": {
+      "agentgate": 0.94,
+      "any_failure": 1.0
+    },
+    "calls_wrong_tool": {
+      "agentgate": 0.86,
+      "any_failure": 1.0
+    },
+    "loops": {
+      "agentgate": 0.93,
+      "any_failure": 1.0
+    },
+    "wrong_fact": {
+      "agentgate": 0.96,
+      "any_failure": 1.0
+    },
+    "crashes": {
+      "agentgate": 0.89,
+      "any_failure": 1.0
+    },
+    "token_bloat": {
+      "agentgate": 0.89,
+      "any_failure": 1.0
+    },
+    "wrong_order": {
+      "agentgate": 0.87,
+      "any_failure": 1.0
+    }
+  },
+  "no_change_false_blocks": {
+    "agentgate": 0.006666666666666667,
+    "any_failure": 0.95
+  },
+  "always_on_mean": {
+    "agentgate": 1.0,
+    "any_failure": 1.0
+  },
+  "intermittent_50pct_mean": {
+    "agentgate": 0.9057,
+    "any_failure": 1.0
+  }
+}
