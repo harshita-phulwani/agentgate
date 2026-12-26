@@ -1,0 +1,21 @@
+name: agentgate
+description: Block a release when an AI agent gets worse
+inputs:
+  suite: { description: Path to suite.json, required: true }
+  baseline: { description: Baseline traces (JSONL), required: true }
+  candidate: { description: Candidate traces (JSONL), required: true }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: pip install "$GITHUB_ACTION_PATH"
+    - shell: bash
+      env:
+        SUITE: ${{ inputs.suite }}
+        BASELINE: ${{ inputs.baseline }}
+        CANDIDATE: ${{ inputs.candidate }}
+      run: |
+        code=0
+        agentgate gate --suite "$SUITE" --baseline "$BASELINE" --candidate "$CANDIDATE" --markdown agentgate.md || code=$?
+        [ -f agentgate.md ] && cat agentgate.md >> "$GITHUB_STEP_SUMMARY"
+        exit $code
