@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentgate"
+version = "0.1.0"
+description = "CI gate for AI agents: mines regression tests from traces, clusters failures and blocks bad releases."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Harshita Phulwani" }]
+keywords = ["llm-evaluation", "ai-agents", "observability", "ci-cd"]
+dependencies = []
+
+[project.scripts]
+agentgate = "agentgate.cli:main"
+
+[project.urls]
+Repository = "https://github.com/harshita-phulwani/agentgate"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agentgate = ["data/*", "web/*"]
